@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-21T23:45:08.315Z",
+  "updatedAt": "2026-12-02T18:54:39.476Z",
   "rows": [
     {
       "id": "price-001",
       "title": "Køb af nøglekort eller nøglebrikker",
       "description": "Ekstra eller erstatningsbrikker til opgangsdøre",
-      "amount": 100,
+      "amount": 200,
       "unit": ""
     },
     {
