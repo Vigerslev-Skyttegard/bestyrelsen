@@ -43,7 +43,7 @@
     { "id": "depot-048", "roomNumber": 48, "assignment": "Skyttegaardvej 3, 1.tv" },
     { "id": "depot-049", "roomNumber": 49, "assignment": "Skyttegaardvej 5, st.tv" },
     { "id": "depot-050", "roomNumber": 50, "assignment": "Skyttegaardvej 5, 1.mf" },
-    { "id": "depot-051", "roomNumber": 51, "assignment": "Fyldt rum" },
+    { "id": "depot-051", "roomNumber": 51, "assignment": "" },
     { "id": "depot-052", "roomNumber": 52, "assignment": "Skyttegaardvej 5, 2.tv" },
     { "id": "depot-053", "roomNumber": 53, "assignment": "Skyttegaardvej 5, 1.th" },
     { "id": "depot-054", "roomNumber": 54, "assignment": "Skyttegaardvej 3, st.th" },
