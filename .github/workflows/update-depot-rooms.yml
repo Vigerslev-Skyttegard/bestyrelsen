@@ -55,7 +55,6 @@ jobs:
 
           ALLOWED_ASSIGNMENTS = {
               "",
-              "Fyldt rum",
               "Vigerslevvej 148, st.tv", "Vigerslevvej 148, st.mf", "Vigerslevvej 148, st.th",
               "Vigerslevvej 148, 1.tv", "Vigerslevvej 148, 1.mf", "Vigerslevvej 148, 1.th",
               "Vigerslevvej 148, 2.tv", "Vigerslevvej 148, 2.mf", "Vigerslevvej 148, 2.th",
