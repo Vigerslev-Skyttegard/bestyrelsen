@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T08:53:20.044Z",
+  "updatedAt": "2026-12-15T22:53:34.671Z",
   "rows": [
     {
       "id": "apt-001",
@@ -179,7 +179,7 @@
     {
       "id": "apt-030",
       "address": "Skyttegaardvej 11, 1.th",
-      "car": "",
+      "car": "15/12/2026",
       "motorcycle": ""
     },
     {
