@@ -1,75 +1,351 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-16T11:30:17.969Z",
   "rows": [
-    { "id": "apt-001", "address": "Vigerslevvej 148, st.tv", "waitlist": "" },
-    { "id": "apt-002", "address": "Vigerslevvej 148, st.mf", "waitlist": "" },
-    { "id": "apt-003", "address": "Vigerslevvej 148, st.th", "waitlist": "" },
-    { "id": "apt-004", "address": "Vigerslevvej 148, 1.tv", "waitlist": "" },
-    { "id": "apt-005", "address": "Vigerslevvej 148, 1.mf", "waitlist": "" },
-    { "id": "apt-006", "address": "Vigerslevvej 148, 1.th", "waitlist": "" },
-    { "id": "apt-007", "address": "Vigerslevvej 148, 2.tv", "waitlist": "" },
-    { "id": "apt-008", "address": "Vigerslevvej 148, 2.mf", "waitlist": "" },
-    { "id": "apt-009", "address": "Vigerslevvej 148, 2.th", "waitlist": "" },
-    { "id": "apt-010", "address": "Vigerslevvej 146, st.tv", "waitlist": "" },
-    { "id": "apt-011", "address": "Vigerslevvej 146, st.th", "waitlist": "" },
-    { "id": "apt-012", "address": "Vigerslevvej 146, 1.tv", "waitlist": "" },
-    { "id": "apt-013", "address": "Vigerslevvej 146, 1.th", "waitlist": "" },
-    { "id": "apt-014", "address": "Vigerslevvej 146, 2.tv", "waitlist": "" },
-    { "id": "apt-015", "address": "Vigerslevvej 146, 2.th", "waitlist": "" },
-    { "id": "apt-016", "address": "Vigerslevvej 144, st.tv", "waitlist": "" },
-    { "id": "apt-017", "address": "Vigerslevvej 144, st.mf", "waitlist": "" },
-    { "id": "apt-018", "address": "Vigerslevvej 144, st.th", "waitlist": "" },
-    { "id": "apt-019", "address": "Vigerslevvej 144, 1.tv", "waitlist": "" },
-    { "id": "apt-020", "address": "Vigerslevvej 144, 1.mf", "waitlist": "" },
-    { "id": "apt-021", "address": "Vigerslevvej 144, 1.th", "waitlist": "" },
-    { "id": "apt-022", "address": "Vigerslevvej 144, 2.tv", "waitlist": "" },
-    { "id": "apt-023", "address": "Vigerslevvej 144, 2.mf", "waitlist": "" },
-    { "id": "apt-024", "address": "Vigerslevvej 144, 2.th", "waitlist": "" },
-    { "id": "apt-025", "address": "Skyttegaardvej 11, st.tv", "waitlist": "" },
-    { "id": "apt-026", "address": "Skyttegaardvej 11, st.mf", "waitlist": "" },
-    { "id": "apt-027", "address": "Skyttegaardvej 11, st.th", "waitlist": "" },
-    { "id": "apt-028", "address": "Skyttegaardvej 11, 1.tv", "waitlist": "" },
-    { "id": "apt-029", "address": "Skyttegaardvej 11, 1.mf", "waitlist": "" },
-    { "id": "apt-030", "address": "Skyttegaardvej 11, 1.th", "waitlist": "" },
-    { "id": "apt-031", "address": "Skyttegaardvej 11, 2.tv", "waitlist": "" },
-    { "id": "apt-032", "address": "Skyttegaardvej 11, 2.mf", "waitlist": "" },
-    { "id": "apt-033", "address": "Skyttegaardvej 11, 2.th", "waitlist": "" },
-    { "id": "apt-034", "address": "Skyttegaardvej 9, st.tv", "waitlist": "" },
-    { "id": "apt-035", "address": "Skyttegaardvej 9, st.th", "waitlist": "" },
-    { "id": "apt-036", "address": "Skyttegaardvej 9, 1.tv", "waitlist": "" },
-    { "id": "apt-037", "address": "Skyttegaardvej 9, 1.th", "waitlist": "" },
-    { "id": "apt-038", "address": "Skyttegaardvej 9, 2.tv", "waitlist": "" },
-    { "id": "apt-039", "address": "Skyttegaardvej 9, 2.th", "waitlist": "" },
-    { "id": "apt-040", "address": "Skyttegaardvej 7, st.tv", "waitlist": "" },
-    { "id": "apt-041", "address": "Skyttegaardvej 7, st.mf", "waitlist": "" },
-    { "id": "apt-042", "address": "Skyttegaardvej 7, st.th", "waitlist": "" },
-    { "id": "apt-043", "address": "Skyttegaardvej 7, 1.tv", "waitlist": "" },
-    { "id": "apt-044", "address": "Skyttegaardvej 7, 1.mf", "waitlist": "" },
-    { "id": "apt-045", "address": "Skyttegaardvej 7, 1.th", "waitlist": "" },
-    { "id": "apt-046", "address": "Skyttegaardvej 7, 2.tv", "waitlist": "" },
-    { "id": "apt-047", "address": "Skyttegaardvej 7, 2.mf", "waitlist": "" },
-    { "id": "apt-048", "address": "Skyttegaardvej 7, 2.th", "waitlist": "" },
-    { "id": "apt-049", "address": "Skyttegaardvej 5, st.tv", "waitlist": "" },
-    { "id": "apt-050", "address": "Skyttegaardvej 5, st.mf", "waitlist": "" },
-    { "id": "apt-051", "address": "Skyttegaardvej 5, st.th", "waitlist": "" },
-    { "id": "apt-052", "address": "Skyttegaardvej 5, 1.tv", "waitlist": "" },
-    { "id": "apt-053", "address": "Skyttegaardvej 5, 1.mf", "waitlist": "" },
-    { "id": "apt-054", "address": "Skyttegaardvej 5, 1.th", "waitlist": "" },
-    { "id": "apt-055", "address": "Skyttegaardvej 5, 2.tv", "waitlist": "" },
-    { "id": "apt-056", "address": "Skyttegaardvej 5, 2.mf", "waitlist": "" },
-    { "id": "apt-057", "address": "Skyttegaardvej 5, 2.th", "waitlist": "" },
-    { "id": "apt-058", "address": "Skyttegaardvej 3, st.tv", "waitlist": "" },
-    { "id": "apt-059", "address": "Skyttegaardvej 3, st.th", "waitlist": "" },
-    { "id": "apt-060", "address": "Skyttegaardvej 3, 1.tv", "waitlist": "" },
-    { "id": "apt-061", "address": "Skyttegaardvej 3, 1.th", "waitlist": "" },
-    { "id": "apt-062", "address": "Skyttegaardvej 3, 2.tv", "waitlist": "" },
-    { "id": "apt-063", "address": "Skyttegaardvej 3, 2.th", "waitlist": "" },
-    { "id": "apt-064", "address": "Skyttegaardvej 1, st.tv", "waitlist": "" },
-    { "id": "apt-065", "address": "Skyttegaardvej 1, st.th", "waitlist": "" },
-    { "id": "apt-066", "address": "Skyttegaardvej 1, 1.tv", "waitlist": "" },
-    { "id": "apt-067", "address": "Skyttegaardvej 1, 1.th", "waitlist": "" },
-    { "id": "apt-068", "address": "Skyttegaardvej 1, 2.tv", "waitlist": "" },
-    { "id": "apt-069", "address": "Skyttegaardvej 1, 2.th", "waitlist": "" }
+    {
+      "id": "apt-001",
+      "address": "Vigerslevvej 148, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-002",
+      "address": "Vigerslevvej 148, st.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-003",
+      "address": "Vigerslevvej 148, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-004",
+      "address": "Vigerslevvej 148, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-005",
+      "address": "Vigerslevvej 148, 1.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-006",
+      "address": "Vigerslevvej 148, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-007",
+      "address": "Vigerslevvej 148, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-008",
+      "address": "Vigerslevvej 148, 2.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-009",
+      "address": "Vigerslevvej 148, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-010",
+      "address": "Vigerslevvej 146, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-011",
+      "address": "Vigerslevvej 146, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-012",
+      "address": "Vigerslevvej 146, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-013",
+      "address": "Vigerslevvej 146, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-014",
+      "address": "Vigerslevvej 146, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-015",
+      "address": "Vigerslevvej 146, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-016",
+      "address": "Vigerslevvej 144, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-017",
+      "address": "Vigerslevvej 144, st.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-018",
+      "address": "Vigerslevvej 144, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-019",
+      "address": "Vigerslevvej 144, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-020",
+      "address": "Vigerslevvej 144, 1.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-021",
+      "address": "Vigerslevvej 144, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-022",
+      "address": "Vigerslevvej 144, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-023",
+      "address": "Vigerslevvej 144, 2.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-024",
+      "address": "Vigerslevvej 144, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-025",
+      "address": "Skyttegaardvej 11, st.tv",
+      "waitlist": "16/12/2026"
+    },
+    {
+      "id": "apt-026",
+      "address": "Skyttegaardvej 11, st.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-027",
+      "address": "Skyttegaardvej 11, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-028",
+      "address": "Skyttegaardvej 11, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-029",
+      "address": "Skyttegaardvej 11, 1.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-030",
+      "address": "Skyttegaardvej 11, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-031",
+      "address": "Skyttegaardvej 11, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-032",
+      "address": "Skyttegaardvej 11, 2.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-033",
+      "address": "Skyttegaardvej 11, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-034",
+      "address": "Skyttegaardvej 9, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-035",
+      "address": "Skyttegaardvej 9, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-036",
+      "address": "Skyttegaardvej 9, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-037",
+      "address": "Skyttegaardvej 9, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-038",
+      "address": "Skyttegaardvej 9, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-039",
+      "address": "Skyttegaardvej 9, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-040",
+      "address": "Skyttegaardvej 7, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-041",
+      "address": "Skyttegaardvej 7, st.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-042",
+      "address": "Skyttegaardvej 7, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-043",
+      "address": "Skyttegaardvej 7, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-044",
+      "address": "Skyttegaardvej 7, 1.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-045",
+      "address": "Skyttegaardvej 7, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-046",
+      "address": "Skyttegaardvej 7, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-047",
+      "address": "Skyttegaardvej 7, 2.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-048",
+      "address": "Skyttegaardvej 7, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-049",
+      "address": "Skyttegaardvej 5, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-050",
+      "address": "Skyttegaardvej 5, st.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-051",
+      "address": "Skyttegaardvej 5, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-052",
+      "address": "Skyttegaardvej 5, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-053",
+      "address": "Skyttegaardvej 5, 1.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-054",
+      "address": "Skyttegaardvej 5, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-055",
+      "address": "Skyttegaardvej 5, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-056",
+      "address": "Skyttegaardvej 5, 2.mf",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-057",
+      "address": "Skyttegaardvej 5, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-058",
+      "address": "Skyttegaardvej 3, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-059",
+      "address": "Skyttegaardvej 3, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-060",
+      "address": "Skyttegaardvej 3, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-061",
+      "address": "Skyttegaardvej 3, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-062",
+      "address": "Skyttegaardvej 3, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-063",
+      "address": "Skyttegaardvej 3, 2.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-064",
+      "address": "Skyttegaardvej 1, st.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-065",
+      "address": "Skyttegaardvej 1, st.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-066",
+      "address": "Skyttegaardvej 1, 1.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-067",
+      "address": "Skyttegaardvej 1, 1.th",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-068",
+      "address": "Skyttegaardvej 1, 2.tv",
+      "waitlist": ""
+    },
+    {
+      "id": "apt-069",
+      "address": "Skyttegaardvej 1, 2.th",
+      "waitlist": ""
+    }
   ]
 }
