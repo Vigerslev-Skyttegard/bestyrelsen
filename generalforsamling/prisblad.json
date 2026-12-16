@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T06:40:11.381Z",
+  "updatedAt": "2026-12-16T00:00:00.000Z",
   "rows": [
     {
       "id": "price-001",
@@ -56,7 +56,9 @@
       "title": "Leje af kælderrum",
       "description": "Månedlig leje beregnes efter rummets faste areal.",
       "amount": 20,
-      "unit": "/ m² / md."
+      "unit": "/ m² / md.",
+      "baseYear": 2026,
+      "annualIncreasePercent": 2
     }
   ]
 }
