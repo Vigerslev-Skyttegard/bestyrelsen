@@ -41,6 +41,7 @@ jobs:
         run: |
           python3 <<'PY'
           import json
+          import math
           import os
           import re
           from datetime import datetime
@@ -53,6 +54,7 @@ jobs:
           raw = os.environ.get("PAYLOAD_JSON", "")
           if not raw or len(raw) > 30000:
               raise SystemExit("Payload is empty or exceeds the 30,000-character safety limit.")
+
           try:
               data = json.loads(raw)
           except json.JSONDecodeError as exc:
@@ -75,11 +77,18 @@ jobs:
           if not isinstance(rows, list) or not 1 <= len(rows) <= 100:
               raise SystemExit("rows must contain between 1 and 100 price entries.")
 
+          required_keys = {"id", "title", "description", "amount", "unit"}
+          allowed_keys = required_keys | {"baseYear", "annualIncreasePercent"}
           clean_rows = []
           seen_ids = set()
+
           for index, row in enumerate(rows, start=1):
-              if not isinstance(row, dict) or set(row.keys()) != {"id", "title", "description", "amount", "unit"}:
+              if not isinstance(row, dict):
+                  raise SystemExit(f"Price row {index} must be an object.")
+              row_keys = set(row.keys())
+              if not required_keys.issubset(row_keys) or not row_keys.issubset(allowed_keys):
                   raise SystemExit(f"Price row {index} has missing or unexpected fields.")
+
               row_id = row["id"]
               if not isinstance(row_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", row_id):
                   raise SystemExit(f"Price row {index} has an invalid id.")
@@ -91,25 +100,60 @@ jobs:
               description = row["description"]
               unit = row["unit"]
               amount = row["amount"]
+
               if not isinstance(title, str) or not title.strip() or len(title.strip()) > 160:
                   raise SystemExit(f"Price row {index} must have a title of 1-160 characters.")
               if not isinstance(description, str) or len(description.strip()) > 400:
                   raise SystemExit(f"Price row {index} has an invalid description.")
               if not isinstance(unit, str) or len(unit.strip()) > 40:
                   raise SystemExit(f"Price row {index} has an invalid price unit.")
-              if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0 or amount > 1000000:
-                  raise SystemExit(f"Price row {index} amount must be a whole number from 0 to 1,000,000.")
+              if (
+                  isinstance(amount, bool)
+                  or not isinstance(amount, (int, float))
+                  or not math.isfinite(amount)
+                  or amount < 0
+                  or amount > 1000000
+              ):
+                  raise SystemExit(f"Price row {index} amount must be a number from 0 to 1,000,000.")
+
               for field_name, value in (("title", title), ("description", description), ("unit", unit)):
                   if any(ord(char) < 32 and char not in "\t\n\r" for char in value):
                       raise SystemExit(f"Price row {index} {field_name} contains a control character.")
 
-              clean_rows.append({
+              rounded_amount = round(float(amount), 2)
+              if rounded_amount.is_integer():
+                  rounded_amount = int(rounded_amount)
+
+              clean_row = {
                   "id": row_id,
                   "title": title.strip(),
                   "description": description.strip(),
-                  "amount": amount,
-                  "unit": unit.strip()
-              })
+                  "amount": rounded_amount,
+                  "unit": unit.strip(),
+              }
+
+              if "baseYear" in row:
+                  base_year = row["baseYear"]
+                  if isinstance(base_year, bool) or not isinstance(base_year, int) or base_year < 2000 or base_year > 2100:
+                      raise SystemExit(f"Price row {index} baseYear must be an integer between 2000 and 2100.")
+                  clean_row["baseYear"] = base_year
+
+              if "annualIncreasePercent" in row:
+                  annual_inc = row["annualIncreasePercent"]
+                  if (
+                      isinstance(annual_inc, bool)
+                      or not isinstance(annual_inc, (int, float))
+                      or not math.isfinite(annual_inc)
+                      or annual_inc < 0
+                      or annual_inc > 50
+                  ):
+                      raise SystemExit(f"Price row {index} annualIncreasePercent must be a number between 0 and 50.")
+                  rounded_inc = round(float(annual_inc), 2)
+                  if rounded_inc.is_integer():
+                      rounded_inc = int(rounded_inc)
+                  clean_row["annualIncreasePercent"] = rounded_inc
+
+              clean_rows.append(clean_row)
 
           normalized = {"schemaVersion": 1, "updatedAt": updated_at, "rows": clean_rows}
           destination = Path("generalforsamling/prisblad.json")

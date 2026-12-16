@@ -1,0 +1,154 @@
+name: Update cellar waitlist
+run-name: Update cellar waitlist ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON cellar waitlist payload sent by the board administration page
+        required: true
+        type: string
+      request_id:
+        description: Unique identifier used by the administration page to track this save
+        required: true
+        type: string
+
+concurrency:
+  group: update-bestyrelsen-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update-cellar-waitlist:
+    name: Validate and update kaelderrum/venteliste.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Validate cellar waitlist and write the one permitted file
+        env:
+          PAYLOAD_JSON: ${{ inputs.payload }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import re
+          from datetime import datetime
+          from pathlib import Path
+
+          EXPECTED_ADDRESSES = [
+              "Vigerslevvej 148, st.tv", "Vigerslevvej 148, st.mf", "Vigerslevvej 148, st.th",
+              "Vigerslevvej 148, 1.tv", "Vigerslevvej 148, 1.mf", "Vigerslevvej 148, 1.th",
+              "Vigerslevvej 148, 2.tv", "Vigerslevvej 148, 2.mf", "Vigerslevvej 148, 2.th",
+              "Vigerslevvej 146, st.tv", "Vigerslevvej 146, st.th",
+              "Vigerslevvej 146, 1.tv", "Vigerslevvej 146, 1.th",
+              "Vigerslevvej 146, 2.tv", "Vigerslevvej 146, 2.th",
+              "Vigerslevvej 144, st.tv", "Vigerslevvej 144, st.mf", "Vigerslevvej 144, st.th",
+              "Vigerslevvej 144, 1.tv", "Vigerslevvej 144, 1.mf", "Vigerslevvej 144, 1.th",
+              "Vigerslevvej 144, 2.tv", "Vigerslevvej 144, 2.mf", "Vigerslevvej 144, 2.th",
+              "Skyttegaardvej 11, st.tv", "Skyttegaardvej 11, st.mf", "Skyttegaardvej 11, st.th",
+              "Skyttegaardvej 11, 1.tv", "Skyttegaardvej 11, 1.mf", "Skyttegaardvej 11, 1.th",
+              "Skyttegaardvej 11, 2.tv", "Skyttegaardvej 11, 2.mf", "Skyttegaardvej 11, 2.th",
+              "Skyttegaardvej 9, st.tv", "Skyttegaardvej 9, st.th",
+              "Skyttegaardvej 9, 1.tv", "Skyttegaardvej 9, 1.th",
+              "Skyttegaardvej 9, 2.tv", "Skyttegaardvej 9, 2.th",
+              "Skyttegaardvej 7, st.tv", "Skyttegaardvej 7, st.mf", "Skyttegaardvej 7, st.th",
+              "Skyttegaardvej 7, 1.tv", "Skyttegaardvej 7, 1.mf", "Skyttegaardvej 7, 1.th",
+              "Skyttegaardvej 7, 2.tv", "Skyttegaardvej 7, 2.mf", "Skyttegaardvej 7, 2.th",
+              "Skyttegaardvej 5, st.tv", "Skyttegaardvej 5, st.mf", "Skyttegaardvej 5, st.th",
+              "Skyttegaardvej 5, 1.tv", "Skyttegaardvej 5, 1.mf", "Skyttegaardvej 5, 1.th",
+              "Skyttegaardvej 5, 2.tv", "Skyttegaardvej 5, 2.mf", "Skyttegaardvej 5, 2.th",
+              "Skyttegaardvej 3, st.tv", "Skyttegaardvej 3, st.th",
+              "Skyttegaardvej 3, 1.tv", "Skyttegaardvej 3, 1.th",
+              "Skyttegaardvej 3, 2.tv", "Skyttegaardvej 3, 2.th",
+              "Skyttegaardvej 1, st.tv", "Skyttegaardvej 1, st.th",
+              "Skyttegaardvej 1, 1.tv", "Skyttegaardvej 1, 1.th",
+              "Skyttegaardvej 1, 2.tv", "Skyttegaardvej 1, 2.th",
+          ]
+
+          request_id = os.environ.get("REQUEST_ID", "")
+          if not re.fullmatch(r"save-[A-Za-z0-9_-]{1,80}", request_id):
+              raise SystemExit("Invalid request identifier.")
+
+          raw = os.environ.get("PAYLOAD_JSON", "")
+          if not raw or len(raw) > 40000:
+              raise SystemExit("Payload is empty or exceeds the 40,000-character safety limit.")
+
+          try:
+              data = json.loads(raw)
+          except json.JSONDecodeError as exc:
+              raise SystemExit(f"Invalid JSON payload: {exc}")
+
+          if not isinstance(data, dict) or data.get("schemaVersion") != 1:
+              raise SystemExit("Unsupported cellar waitlist format.")
+          if set(data.keys()) != {"schemaVersion", "updatedAt", "rows"}:
+              raise SystemExit("Unexpected top-level properties in cellar waitlist payload.")
+
+          updated_at = data.get("updatedAt")
+          if not isinstance(updated_at, str):
+              raise SystemExit("updatedAt must be an ISO timestamp.")
+          try:
+              datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+          except ValueError:
+              raise SystemExit("updatedAt is not a valid ISO timestamp.")
+
+          rows = data.get("rows")
+          if not isinstance(rows, list) or len(rows) != len(EXPECTED_ADDRESSES):
+              raise SystemExit(f"Expected exactly {len(EXPECTED_ADDRESSES)} fixed apartment rows.")
+
+          normalized_rows = []
+          for idx, expected_address in enumerate(EXPECTED_ADDRESSES):
+              item = rows[idx]
+              expected_id = f"apt-{idx + 1:03d}"
+              if not isinstance(item, dict):
+                  raise SystemExit(f"Invalid row object at index {idx}.")
+              if set(item.keys()) != {"id", "address", "waitlist"}:
+                  raise SystemExit(f"Unexpected properties in row {expected_id}.")
+              if item.get("address") != expected_address:
+                  raise SystemExit(f"Row {idx + 1} address mismatch: expected {expected_address!r}.")
+              waitlist = item.get("waitlist")
+              if not isinstance(waitlist, str):
+                  raise SystemExit(f"Waitlist value for {expected_address} must be a string.")
+              waitlist = waitlist.strip()
+              if len(waitlist) > 60 or any(ord(ch) < 32 for ch in waitlist):
+                  raise SystemExit(f"Invalid waitlist value for {expected_address}.")
+              normalized_rows.append({
+                  "id": expected_id,
+                  "address": expected_address,
+                  "waitlist": waitlist,
+              })
+
+          normalized = {
+              "schemaVersion": 1,
+              "updatedAt": updated_at,
+              "rows": normalized_rows,
+          }
+          destination = Path("kaelderrum/venteliste.json")
+          destination.parent.mkdir(parents=True, exist_ok=True)
+          temporary = Path("kaelderrum/venteliste.json.tmp")
+          temporary.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          temporary.replace(destination)
+          print(f"Validated and wrote {len(normalized_rows)} cellar waitlist rows.")
+          PY
+
+      - name: Commit only kaelderrum/venteliste.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- kaelderrum/venteliste.json
+          if git diff --cached --quiet; then
+            echo "No cellar waitlist changes to commit."
+            exit 0
+          fi
+          git commit -m "Update cellar waitlist"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
