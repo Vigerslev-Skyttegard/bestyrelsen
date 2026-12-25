@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T13:43:45.774Z",
+  "updatedAt": "2026-12-25T18:04:43.896Z",
   "rooms": [
     {
       "id": "depot-004",
@@ -275,7 +275,7 @@
     {
       "id": "depot-071",
       "roomNumber": 71,
-      "assignment": ""
+      "assignment": "Skyttegaardvej 9, 2.th"
     },
     {
       "id": "depot-072",
