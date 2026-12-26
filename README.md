@@ -35,16 +35,37 @@ Det validerer prislisten og skriver **kun** `generalforsamling/prisblad.json`.
 
 Månedlig leje beregnes på hjemmesiden som `areaM2 ×` prisen i prisposten `price-008` (`Leje af kælderrum`) i `generalforsamling/prisblad.json`. Kvadratmeterprisen redigeres centralt via prisbladet på `/bestyrelsen/` og gemmes ikke separat i kælderrumsdataene.
 
-Bestyrelsen kan redigere lejeradresse og m² via administrationssiden `/bestyrelsen/`. De 11 lokalenumre er faste.
+Bestyrelsen kan redigere lejeradressen via administrationssiden `/bestyrelsen/`. De 11 lokalenumre og deres m²-værdier er faste; `.github/workflows/update-cellar-rooms.yml` afviser ændringer til arealet.
 
 Workflow: `.github/workflows/update-cellar-rooms.yml`.
 Det validerer kælderrumsdataene og skriver **kun** `kaelderrum/data.json`.
 
+## Depotrum
+
+`depotrum/data.json` indeholder de 69 faste depotrum og deres tilknytning til en boligadresse eller en tom værdi for ledigt depotrum.
+
+Workflow: `.github/workflows/update-depot-rooms.yml`.
+Det validerer depotnummer og adressetilknytning og skriver **kun** `depotrum/data.json`.
+
+## Kælder- og depotventelister
+
+`kaelderrum/venteliste.json` indeholder ventelistedata for samme 69 faste boligadresser som parkeringsoversigten.
+
+Workflow: `.github/workflows/update-cellar-waitlist.yml`.
+Det validerer ventelistedataene og skriver **kun** `kaelderrum/venteliste.json`.
+
+## Chatbot
+
+`chatbot/config.json` styrer, om chatbotten er aktiveret.
+
+Workflow: `.github/workflows/update-chatbot-config.yml`.
+Det validerer konfigurationen og skriver **kun** `chatbot/config.json`.
+
 ## Sikkerhed og adgang
 
-Administrationssiden bruger en GitHub Fine-grained Personal Access Token med adgang til dette repository og `Actions: Read and write`, men uden `Contents: Write`. De to workflows har hver deres særskilte validering og skriver kun til deres egen datafil med deres egen begrænsede `GITHUB_TOKEN`. De deler en fælles concurrency-gruppe, så samtidige gemninger ikke forsøger at pushe til `main` på samme tid.
+Administrationssiden bruger en GitHub Fine-grained Personal Access Token med adgang til dette repository og `Actions: Read and write`, men uden `Contents: Write`. De enkelte data-workflows har deres særskilte validering og skriver kun til deres egen tilladte datafil med en begrænset `GITHUB_TOKEN`. De deler en fælles concurrency-gruppe, så samtidige gemninger ikke forsøger at pushe til `main` på samme tid.
 
-Repositoryet er offentligt, fordi hjemmesiden henter data direkte fra filerne. Alle oplysninger i begge JSON-filer kan derfor læses af alle. Gem ikke adgangskoder, personfølsomme oplysninger eller interne bestyrelsesoplysninger her.
+Repositoryet er offentligt, fordi hjemmesiden henter data direkte fra filerne. Alle oplysninger i JSON-datafilerne kan derfor læses af alle. Gem ikke adgangskoder, personfølsomme oplysninger eller interne bestyrelsesoplysninger her.
 
 ## Historisk PDF
 
