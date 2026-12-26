@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T18:04:43.896Z",
+  "updatedAt": "2026-12-26T08:35:49.040Z",
   "rooms": [
     {
       "id": "depot-004",
@@ -70,7 +70,7 @@
     {
       "id": "depot-019",
       "roomNumber": 19,
-      "assignment": ""
+      "assignment": "Vigerslevvej 146, 1.tv"
     },
     {
       "id": "depot-020",
