@@ -61,8 +61,13 @@ jobs:
 
           if not isinstance(data, dict) or data.get("schemaVersion") != 1:
               raise SystemExit("Unsupported data format: schemaVersion must be 1.")
-          if set(data.keys()) != {"schemaVersion", "updatedAt", "rows"}:
+          required_keys = {"schemaVersion", "updatedAt", "rows"}
+          allowed_keys = required_keys | {"showAddresses"}
+          if not required_keys.issubset(data.keys()) or not set(data.keys()).issubset(allowed_keys):
               raise SystemExit("Unexpected top-level properties in data payload.")
+          show_addresses = data.get("showAddresses", True)
+          if not isinstance(show_addresses, bool):
+              raise SystemExit("showAddresses must be true or false.")
 
           updated_at = data.get("updatedAt")
           if not isinstance(updated_at, str):
@@ -119,7 +124,12 @@ jobs:
                   clean[key] = value
               clean_rows.append(clean)
 
-          normalized = {"schemaVersion": 1, "updatedAt": updated_at, "rows": clean_rows}
+          normalized = {
+              "schemaVersion": 1,
+              "updatedAt": updated_at,
+              "showAddresses": show_addresses,
+              "rows": clean_rows,
+          }
           destination = Path("parkering/data.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
           temporary = Path("parkering/data.json.tmp")
