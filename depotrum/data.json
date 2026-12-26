@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T08:35:49.040Z",
+  "updatedAt": "2026-12-26T08:45:16.395Z",
   "rooms": [
     {
       "id": "depot-004",
@@ -170,7 +170,7 @@
     {
       "id": "depot-041",
       "roomNumber": 41,
-      "assignment": ""
+      "assignment": "Skyttegaardvej 1, 1.tv"
     },
     {
       "id": "depot-042",
@@ -270,7 +270,7 @@
     {
       "id": "depot-070",
       "roomNumber": 70,
-      "assignment": "Skyttegaardvej 7, 2.th"
+      "assignment": "Skyttegaardvej 7, 2.tv"
     },
     {
       "id": "depot-071",
@@ -315,7 +315,7 @@
     {
       "id": "depot-083",
       "roomNumber": 83,
-      "assignment": ""
+      "assignment": "Skyttegaardvej 11, st.th"
     },
     {
       "id": "depot-084",
@@ -325,7 +325,7 @@
     {
       "id": "depot-085",
       "roomNumber": 85,
-      "assignment": "Skyttegaardvej 11, st.th"
+      "assignment": "Skyttegaardvej 11, 2.th"
     },
     {
       "id": "depot-086",
@@ -335,7 +335,7 @@
     {
       "id": "depot-087",
       "roomNumber": 87,
-      "assignment": ""
+      "assignment": "Skyttegaardvej 11, st.tv"
     },
     {
       "id": "depot-088",
