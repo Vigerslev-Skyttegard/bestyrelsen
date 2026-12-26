@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T22:54:28.434Z",
+  "updatedAt": "2026-12-26T08:16:41.056Z",
+  "showAddresses": false,
   "rows": [
     {
       "id": "apt-001",
